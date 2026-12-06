@@ -94,17 +94,21 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
 
-	/* TODO: add tests for libnsfdb_rrv_value_initialize */
+	/* TODO: add tests for libnsfdb_rrv_value_initialize
+	 */
 
 	NSFDB_TEST_RUN(
 	 "libnsfdb_rrv_value_free",
 	 nsfdb_test_rrv_value_free );
 
-	/* TODO: add tests for libnsfdb_rrv_value_clone */
+	/* TODO: add tests for libnsfdb_rrv_value_clone
+	 */
 
-	/* TODO: add tests for libnsfdb_rrv_value_set_bucket_slot_identifier */
+	/* TODO: add tests for libnsfdb_rrv_value_set_bucket_slot_identifier
+	 */
 
-	/* TODO: add tests for libnsfdb_rrv_value_set_file_position */
+	/* TODO: add tests for libnsfdb_rrv_value_set_file_position
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 

@@ -73,10 +73,6 @@ on_error:
 	return( 0 );
 }
 
-#if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
-
-#endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
-
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -94,9 +90,10 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
 
-	/* TODO: add tests for libnsfdb_note_initialize */
+	/* TODO: add tests for libnsfdb_note_initialize
+	 */
 
-#endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
+#endif
 
 	NSFDB_TEST_RUN(
 	 "libnsfdb_note_free",
@@ -104,11 +101,14 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
 
-	/* TODO: add tests for libnsfdb_note_clone */
+	/* TODO: add tests for libnsfdb_note_clone
+	 */
 
-	/* TODO: add tests for libnsfdb_note_get_number_of_values */
+	/* TODO: add tests for libnsfdb_note_get_number_of_values
+	 */
 
-	/* TODO: add tests for libnsfdb_note_read */
+	/* TODO: add tests for libnsfdb_note_read
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 

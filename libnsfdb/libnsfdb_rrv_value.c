@@ -85,7 +85,12 @@ int libnsfdb_rrv_value_initialize(
 		 "%s: unable to clear RRV value.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *rrv_value );
+
+		*rrv_value = NULL;
+
+		return( -1 );
 	}
 	( *rrv_value )->rrv_identifier = rrv_identifier;
 

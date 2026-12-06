@@ -420,15 +420,18 @@ int main(
 	 "libnsfdb_rrv_bucket_free",
 	 nsfdb_test_rrv_bucket_free );
 
-	/* TODO: add tests for libnsfdb_rrv_bucket_read */
+	/* TODO: add tests for libnsfdb_rrv_bucket_read
+	 */
 
 	NSFDB_TEST_RUN(
 	 "libnsfdb_rrv_bucket_get_number_of_values",
 	 nsfdb_test_rrv_bucket_get_number_of_values );
 
-	/* TODO: add tests for libnsfdb_rrv_bucket_get_value_by_index */
+	/* TODO: add tests for libnsfdb_rrv_bucket_get_value_by_index
+	 */
 
-	/* TODO: add tests for libnsfdb_rrv_bucket_get_value_by_identifier */
+	/* TODO: add tests for libnsfdb_rrv_bucket_get_value_by_identifier
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 

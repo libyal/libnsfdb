@@ -60,9 +60,9 @@ DISTCLEANFILES = \
 	config.log \
 	libnsfdb.pc \
 	libnsfdb.spec \
+	po/Makevars \
 	Makefile \
-	Makefile.in \
-	po/Makevars
+	Makefile.in
 
 pkgconfigdir = $(libdir)/pkgconfig
 

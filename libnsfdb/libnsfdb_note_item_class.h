@@ -54,7 +54,7 @@ const char *libnsfdb_note_item_class_get_identifier(
 const char *libnsfdb_note_item_class_get_description(
              uint8_t note_item_class );
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 #if defined( __cplusplus )
 }

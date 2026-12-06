@@ -429,23 +429,32 @@ int main(
 	 "libnsfdb_io_handle_clear",
 	 nsfdb_test_io_handle_clear );
 
-	/* TODO: add tests for libnsfdb_io_handle_read_file_header */
+	/* TODO: add tests for libnsfdb_io_handle_read_file_header
+	 */
 
-	/* TODO: add tests for libnsfdb_io_handle_read_database_header */
+	/* TODO: add tests for libnsfdb_io_handle_read_database_header
+	 */
 
-	/* TODO: add tests for libnsfdb_io_handle_read_superblock */
+	/* TODO: add tests for libnsfdb_io_handle_read_superblock
+	 */
 
-	/* TODO: add tests for libnsfdb_io_handle_read_bucket_descriptor_block */
+	/* TODO: add tests for libnsfdb_io_handle_read_bucket_descriptor_block
+	 */
 
-	/* TODO: add tests for libnsfdb_io_handle_read_rrv_bucket */
+	/* TODO: add tests for libnsfdb_io_handle_read_rrv_bucket
+	 */
 
-	/* TODO: add tests for libnsfdb_io_handle_read_bucket */
+	/* TODO: add tests for libnsfdb_io_handle_read_bucket
+	 */
 
-	/* TODO: add tests for libnsfdb_io_handle_get_number_of_rrv_values */
+	/* TODO: add tests for libnsfdb_io_handle_get_number_of_rrv_values
+	 */
 
-	/* TODO: add tests for libnsfdb_io_handle_get_rrv_value_by_index */
+	/* TODO: add tests for libnsfdb_io_handle_get_rrv_value_by_index
+	 */
 
-	/* TODO: add tests for libnsfdb_io_handle_get_rrv_value_by_identifier */
+	/* TODO: add tests for libnsfdb_io_handle_get_rrv_value_by_identifier
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 

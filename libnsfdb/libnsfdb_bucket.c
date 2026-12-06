@@ -43,7 +43,7 @@ int libnsfdb_bucket_slot_initialize(
      libnsfdb_bucket_slot_t **bucket_slot,
      libcerror_error_t **error )
 {
-	static char *function = "libnsfdb_bucket_initialize_slot";
+	static char *function = "libnsfdb_bucket_slot_initialize";
 
 	if( bucket_slot == NULL )
 	{
@@ -93,7 +93,12 @@ int libnsfdb_bucket_slot_initialize(
 		 "%s: unable to clear bucket slot.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *bucket_slot );
+
+		*bucket_slot = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -148,7 +153,7 @@ int libnsfdb_bucket_index_entry_initialize(
      libnsfdb_bucket_index_entry_t **bucket_index_entry,
      libcerror_error_t **error )
 {
-	static char *function = "libnsfdb_bucket_initialize_index_entry";
+	static char *function = "libnsfdb_bucket_index_entry_initialize";
 
 	if( bucket_index_entry == NULL )
 	{
@@ -198,7 +203,12 @@ int libnsfdb_bucket_index_entry_initialize(
 		 "%s: unable to clear bucket index entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *bucket_index_entry );
+
+		*bucket_index_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -301,7 +311,12 @@ int libnsfdb_bucket_initialize(
 		 "%s: unable to clear bucket.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *bucket );
+
+		*bucket = NULL;
+
+		return( -1 );
 	}
 	if( libcdata_array_initialize(
 	     &( ( *bucket )->slots_array ),
@@ -676,8 +691,8 @@ int libnsfdb_bucket_read(
 		goto on_error;
 	}
 	reallocation = memory_reallocate(
-	               bucket_data,
-	               bucket_data_size );
+	                bucket_data,
+	                bucket_data_size );
 
 	if( reallocation == NULL )
 	{
@@ -1136,7 +1151,8 @@ int libnsfdb_bucket_read_slots(
 			 bucket_index_entry->size );
 		}
 #endif
-		/* TODO check sanity of slot offset and size */
+		/* TODO check sanity of slot offset and size
+		 */
 
 		bucket_slot->data = &( bucket_data[ bucket_index_entry->offset ] );
 		bucket_slot->size = bucket_index_entry->size;
@@ -1176,7 +1192,7 @@ int libnsfdb_bucket_read_slots(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		"\n" );
+		 "\n" );
 	}
 #endif
 	return( 1 );

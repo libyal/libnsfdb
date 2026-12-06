@@ -51,16 +51,19 @@
 enum LIBNSFDB_ACCESS_FLAGS
 {
 	LIBNSFDB_ACCESS_FLAG_READ				= 0x01,
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 	LIBNSFDB_ACCESS_FLAG_WRITE				= 0x02
 };
 
 /* The file access macros
  */
 #define LIBNSFDB_OPEN_READ					( LIBNSFDB_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBNSFDB_OPEN_WRITE					( LIBNSFDB_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBNSFDB_OPEN_READ_WRITE				( LIBNSFDB_ACCESS_FLAG_READ | LIBNSFDB_ACCESS_FLAG_WRITE )
 
 /* The note types
@@ -86,7 +89,7 @@ enum LIBNSFDB_NOTE_ITEM_CLASSES
 	LIBNSFDB_NOTE_ITEM_CLASS_USERID				= 7
 };
 
-#endif
+#endif /* !defined( HAVE_LOCAL_LIBNSFDB ) */
 
 /* The note classes
  */
@@ -117,7 +120,7 @@ enum LIBNSFDB_REPLICATION_FLAGS
 {
 	LIBNSFDB_REPLICATION_FLAG_DISABLE			= 0x0004,
 	LIBNSFDB_REPLICATION_FLAG_MARK_NEW_AS_UNREAD		= 0x0008,
-	LIBNSFDB_REPLICATION_FLAG_IGNORE_DELETES		= 0x0010,
+	LIBNSFDB_REPLICATION_FLAG_IGNORE_DELETES		= 0x0010
 };
 
 /* The note status flags

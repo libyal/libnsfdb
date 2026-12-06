@@ -50,9 +50,11 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
 
-	/* TODO: add tests for libnsfdb_note_item_class_get_identifier */
+	/* TODO: add tests for libnsfdb_note_item_class_get_identifier
+	 */
 
-	/* TODO: add tests for libnsfdb_note_item_class_get_description */
+	/* TODO: add tests for libnsfdb_note_item_class_get_description
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 

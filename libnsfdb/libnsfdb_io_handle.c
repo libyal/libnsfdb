@@ -1362,7 +1362,8 @@ int libnsfdb_io_handle_read_database_header(
 			goto on_error;
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	read_count = libbfio_handle_read_buffer(
 	              file_io_handle,
 	              (uint8_t *) &database_replication_information,
@@ -1527,7 +1528,8 @@ int libnsfdb_io_handle_read_database_header(
 			goto on_error;
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	read_count = libbfio_handle_read_buffer(
 	              file_io_handle,
 	              (uint8_t *) &database_header,
@@ -1584,7 +1586,8 @@ int libnsfdb_io_handle_read_database_header(
 		 64,
 		 0 );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	read_count = libbfio_handle_read_buffer(
 	              file_io_handle,
 	              (uint8_t *) &database_information2,
@@ -2025,7 +2028,8 @@ int libnsfdb_io_handle_read_database_header(
 			goto on_error;
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	read_count = libbfio_handle_read_buffer(
 	              file_io_handle,
 	              (uint8_t *) &database_information3,
@@ -2309,7 +2313,7 @@ int libnsfdb_io_handle_read_database_header(
 			goto on_error;
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 	/* Change the file positions into offsets
 	 */
@@ -2335,11 +2339,13 @@ int libnsfdb_io_handle_read_database_header(
 	}
 	io_handle->file_size <<= 8;
 
-	/* TODO if file size is missing use libbfio to obtain it */
+	/* TODO if file size is missing use libbfio to obtain it
+	 */
 
 	if( io_handle->rrv_bucket_vector == NULL )
 	{
-		/* TODO free and clone function ? */
+		/* TODO free and clone function ?
+		 */
 
 		if( libfdata_vector_initialize(
 		     &( io_handle->rrv_bucket_vector ),
@@ -2809,7 +2815,8 @@ int libnsfdb_io_handle_read_superblock(
 			goto on_error;
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( header_signature != 0x000e )
 	{
 		libcerror_error_set(
@@ -2832,7 +2839,8 @@ int libnsfdb_io_handle_read_superblock(
 
 		goto on_error;
 	}
-	/* TODO check stored size with total */
+	/* TODO check stored size with total
+	 */
 	stored_size -= (uint32_t) sizeof( nsfdb_superblock_header_t )
 	             + (uint32_t) sizeof( nsfdb_superblock_footer_t );
 
@@ -3003,8 +3011,10 @@ int libnsfdb_io_handle_read_superblock(
 			goto on_error;
 		}
 	}
-#endif
-	/* TODO read and print trailing data */
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
+	/* TODO read and print trailing data
+	 */
 
 	if( stored_checksum != calculated_checksum )
 	{
@@ -3066,7 +3076,8 @@ int libnsfdb_io_handle_read_superblock(
 
 		goto on_error;
 	}
-	/* TODO check first 4 bytes of 'compressed data' */
+	/* TODO check first 4 bytes of 'compressed data'
+	 */
 	if( libnsfdb_compression_cx_decompress(
 	     uncompressed_data,
 	     uncompressed_size,
@@ -3274,7 +3285,8 @@ int libnsfdb_io_handle_read_superblock(
 					goto on_error;
 				}
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			superblock_data   += sizeof( nsfdb_summary_bucket_page_descriptor_t );
 			uncompressed_size -= sizeof( nsfdb_summary_bucket_page_descriptor_t );
 
@@ -3366,7 +3378,8 @@ int libnsfdb_io_handle_read_superblock(
 					goto on_error;
 				}
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			superblock_data   += sizeof( nsfdb_summary_bucket_group_descriptor_t );
 			uncompressed_size -= sizeof( nsfdb_summary_bucket_group_descriptor_t );
 
@@ -3508,7 +3521,8 @@ int libnsfdb_io_handle_read_superblock(
 							goto on_error;
 						}
 					}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 					bucket_descriptor_offset <<= 8;
 
 					if( libfdata_list_set_element_by_index(
@@ -3596,7 +3610,8 @@ int libnsfdb_io_handle_read_superblock(
 				libcnotify_printf(
 				 "\n" );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			superblock_data   += sizeof( nsfdb_non_summary_bucket_page_descriptor_t );
 			uncompressed_size -= sizeof( nsfdb_non_summary_bucket_page_descriptor_t );
 
@@ -3624,7 +3639,8 @@ int libnsfdb_io_handle_read_superblock(
 				libcnotify_printf(
 				 "\n" );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			superblock_data   += sizeof( nsfdb_non_summary_bucket_group_descriptor_t );
 			uncompressed_size -= sizeof( nsfdb_non_summary_bucket_group_descriptor_t );
 
@@ -3701,7 +3717,8 @@ int libnsfdb_io_handle_read_superblock(
 						 bucket_descriptor_iterator,
 						 ( (nsfdb_non_summary_bucket_descriptor_t *) superblock_data )->second_largest_number_of_free_bytes );
 					}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 					bucket_descriptor_offset <<= 8;
 
 					if( libfdata_list_set_element_by_index(
@@ -4210,7 +4227,8 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 			goto on_error;
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( header_signature != 0x0001 )
 	{
 		libcerror_error_set(
@@ -4291,7 +4309,8 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 
 		goto on_error;
 	}
-	/* TODO check stored size with total */
+	/* TODO check stored size with total
+	 */
 	stored_size -= (uint32_t) sizeof( nsfdb_bucket_descriptor_block_header_t )
 	             + (uint32_t) sizeof( nsfdb_bucket_descriptor_block_footer_t );
 
@@ -4462,8 +4481,10 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 			goto on_error;
 		}
 	}
-#endif
-	/* TODO read and print trailing data */
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
+	/* TODO read and print trailing data
+	 */
 
 	if( stored_checksum != calculated_checksum )
 	{
@@ -4525,7 +4546,8 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 
 		goto on_error;
 	}
-	/* TODO check first 4 bytes of 'compressed data' */
+	/* TODO check first 4 bytes of 'compressed data'
+	 */
 	if( libnsfdb_compression_cx_decompress(
 	     uncompressed_data,
 	     uncompressed_size,
@@ -4547,13 +4569,15 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 
 	compressed_data = NULL;
 
-	/* TODO bucket descriptor block info */
+	/* TODO bucket descriptor block info
+	 */
 
 	bucket_descriptor_block_data = uncompressed_data;
 
 	if( number_of_rrv_bucket_descriptors > 0 )
 	{
-		/* TODO check if size is in range */
+		/* TODO check if size is in range
+		 */
 #if defined( HAVE_DEBUG_OUTPUT )
 		if( libcnotify_verbose != 0 )
 		{
@@ -5526,10 +5550,10 @@ int libnsfdb_io_handle_get_rrv_value_by_identifier(
 	if( rrv_bucket != NULL )
 	{
 		result = libnsfdb_rrv_bucket_get_value_by_identifier(
-			  rrv_bucket,
-			  rrv_identifier,
-			  rrv_value,
-			  error );
+		          rrv_bucket,
+		          rrv_identifier,
+		          rrv_value,
+		          error );
 
 		if( result == -1 )
 		{

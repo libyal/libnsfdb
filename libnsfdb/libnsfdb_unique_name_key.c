@@ -84,7 +84,12 @@ int libnsfdb_unique_name_key_initialize(
 		 "%s: unable to clear unique name key.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *unique_name_key );
+
+		*unique_name_key = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

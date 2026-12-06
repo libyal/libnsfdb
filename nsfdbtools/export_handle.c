@@ -97,7 +97,12 @@ int export_handle_initialize(
 		 "%s: unable to clear export handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *export_handle );
+
+		*export_handle = NULL;
+
+		return( -1 );
 	}
 	if( libnsfdb_file_initialize(
 	     &( ( *export_handle )->input_file ),
@@ -235,7 +240,7 @@ int export_handle_set_target_path(
 
 #if defined( WINAPI )
 	system_character_t *full_target_path = NULL;
-        size_t full_target_path_size         = 0;
+	size_t full_target_path_size         = 0;
 	int result                           = 0;
 #endif
 
@@ -276,20 +281,20 @@ int export_handle_set_target_path(
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libcpath_path_get_full_path_wide(
 	          target_path,
-                  target_path_length,
-                  &full_target_path,
-                  &full_target_path_size,
-                  error );
+	          target_path_length,
+	          &full_target_path,
+	          &full_target_path_size,
+	          error );
 #else
 	result = libcpath_path_get_full_path(
 	          target_path,
-                  target_path_length,
-                  &full_target_path,
-                  &full_target_path_size,
-                  error );
+	          target_path_length,
+	          &full_target_path,
+	          &full_target_path_size,
+	          error );
 #endif
-        if( result == -1 )
-        {
+	if( result == -1 )
+	{
 		libcerror_error_set(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
@@ -298,13 +303,14 @@ int export_handle_set_target_path(
 		 function );
 
 		goto on_error;
-        }
-        else if( result != 0 )
-        {
-                target_path        = full_target_path;
-                target_path_length = full_target_path_size - 1;
-        }
-#endif
+	}
+	else if( result != 0 )
+	{
+		target_path        = full_target_path;
+		target_path_length = full_target_path_size - 1;
+	}
+#endif /* defined( WINAPI ) */
+
 	if( target_path_length > 0 )
 	{
 		export_handle->target_path = system_string_allocate(
@@ -566,12 +572,12 @@ int export_handle_create_items_export_path(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libcfile_file_exists_wide(
-		  export_handle->items_export_path,
-		  error );
+	          export_handle->items_export_path,
+	          error );
 #else
 	result = libcfile_file_exists(
-		  export_handle->items_export_path,
-		  error );
+	          export_handle->items_export_path,
+	          error );
 #endif
 	if( result == -1 )
 	{
@@ -780,7 +786,8 @@ int export_handle_export_note_values(
 	     value_index < number_of_values;
 	     value_index++ )
 	{
-		/* TODO */
+		/* TODO
+		 */
 	}
 	return( 1 );
 }

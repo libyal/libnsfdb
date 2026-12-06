@@ -116,7 +116,7 @@ int main( int argc, char * const argv[] )
 	};
 	system_character_t options_string[ 32 ];
 
-	libnsfdb_error_t *error    = NULL;
+	libcerror_error_t *error   = NULL;
 	system_character_t *source = NULL;
 	char *program              = "nsfdbinfo";
 	system_integer_t option    = 0;

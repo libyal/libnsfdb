@@ -274,7 +274,7 @@ ssize_t libnsfdb_unique_name_key_table_read(
 				 libnsfdb_note_item_class_get_description(
 				  unique_name_key->note_item_class ) );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 #if defined( HAVE_DEBUG_OUTPUT )
 			if( libcnotify_verbose != 0 )
@@ -311,7 +311,8 @@ ssize_t libnsfdb_unique_name_key_table_read(
 			unique_name_key = NULL;
 		}
 #if defined( HAVE_DEBUG_OUTPUT )
-		/* TODO 4 byte text size ? */
+		/* TODO 4 byte text size ?
+		 */
 		unk_data += 4;
 
 		if( libcnotify_verbose != 0 )

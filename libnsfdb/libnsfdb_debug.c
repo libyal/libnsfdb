@@ -346,7 +346,9 @@ int libnsfdb_debug_print_read_offsets(
 	libcnotify_printf(
 	 "Offsets read:\n" );
 
-	for( offset_iterator = 0; offset_iterator < number_of_offsets; offset_iterator++ )
+	for( offset_iterator = 0;
+	     offset_iterator < number_of_offsets;
+	     offset_iterator++ )
 	{
 		if( libbfio_handle_get_offset_read(
 		     file_io_handle,
@@ -379,5 +381,5 @@ int libnsfdb_debug_print_read_offsets(
 	return( 1 );
 }
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 

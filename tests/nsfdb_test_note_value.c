@@ -297,7 +297,8 @@ int main(
 	 "libnsfdb_note_value_free",
 	 nsfdb_test_note_value_free );
 
-	/* TODO: add tests for libnsfdb_note_value_set_data */
+	/* TODO: add tests for libnsfdb_note_value_set_data
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 

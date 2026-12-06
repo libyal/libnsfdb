@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBNSFDB_NOTE_ITEM_CLASS_H )
-#define _LIBNSFDB_NOTE_ITEM_CLASS_H
+#if !defined( _LIBNSFDB_NOTE_ITEM_TYPE_H )
+#define _LIBNSFDB_NOTE_ITEM_TYPE_H
 
 #include <common.h>
 #include <types.h>
@@ -56,11 +56,11 @@ const char *libnsfdb_note_item_type_get_description(
              uint8_t note_item_class,
              uint8_t note_item_type );
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 #if defined( __cplusplus )
 }
 #endif
 
-#endif /* !defined( _LIBNSFDB_NOTE_ITEM_CLASS_H ) */
+#endif /* !defined( _LIBNSFDB_NOTE_ITEM_TYPE_H ) */
 

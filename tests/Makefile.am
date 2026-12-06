@@ -27,6 +27,9 @@ check_AUTOTESTS = \
 
 check_PROGRAMS = \
 	nsfdb_test_bucket \
+	nsfdb_test_bucket_list \
+	nsfdb_test_checksum \
+	nsfdb_test_compression \
 	nsfdb_test_error \
 	nsfdb_test_file \
 	nsfdb_test_io_handle \
@@ -39,7 +42,8 @@ check_PROGRAMS = \
 	nsfdb_test_rrv_bucket_descriptor \
 	nsfdb_test_rrv_value \
 	nsfdb_test_support \
-	nsfdb_test_unique_name_key
+	nsfdb_test_unique_name_key \
+	nsfdb_test_unique_name_key_table
 
 nsfdb_test_bucket_SOURCES = \
 	nsfdb_test_bucket.c \
@@ -50,6 +54,58 @@ nsfdb_test_bucket_SOURCES = \
 	nsfdb_test_unused.h
 
 nsfdb_test_bucket_LDADD = \
+	../libnsfdb/libnsfdb.la \
+	@LIBCERROR_LIBADD@
+
+nsfdb_test_bucket_list_SOURCES = \
+	nsfdb_test_bucket_list.c \
+	nsfdb_test_functions.c nsfdb_test_functions.h \
+	nsfdb_test_libbfio.h \
+	nsfdb_test_libcerror.h \
+	nsfdb_test_libclocale.h \
+	nsfdb_test_libnsfdb.h \
+	nsfdb_test_libuna.h \
+	nsfdb_test_macros.h \
+	nsfdb_test_memory.c nsfdb_test_memory.h \
+	nsfdb_test_unused.h
+
+nsfdb_test_bucket_list_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libnsfdb/libnsfdb.la \
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
+
+nsfdb_test_checksum_SOURCES = \
+	nsfdb_test_checksum.c \
+	nsfdb_test_libcerror.h \
+	nsfdb_test_libnsfdb.h \
+	nsfdb_test_macros.h \
+	nsfdb_test_memory.c nsfdb_test_memory.h \
+	nsfdb_test_unused.h
+
+nsfdb_test_checksum_LDADD = \
+	../libnsfdb/libnsfdb.la \
+	@LIBCERROR_LIBADD@
+
+nsfdb_test_compression_SOURCES = \
+	nsfdb_test_compression.c \
+	nsfdb_test_libcerror.h \
+	nsfdb_test_libnsfdb.h \
+	nsfdb_test_macros.h \
+	nsfdb_test_memory.c nsfdb_test_memory.h \
+	nsfdb_test_unused.h
+
+nsfdb_test_compression_LDADD = \
 	../libnsfdb/libnsfdb.la \
 	@LIBCERROR_LIBADD@
 
@@ -66,6 +122,7 @@ nsfdb_test_file_SOURCES = \
 	nsfdb_test_file.c \
 	nsfdb_test_functions.c nsfdb_test_functions.h \
 	nsfdb_test_getopt.c nsfdb_test_getopt.h \
+	nsfdb_test_libbfio.h \
 	nsfdb_test_libcerror.h \
 	nsfdb_test_libclocale.h \
 	nsfdb_test_libcnotify.h \
@@ -231,6 +288,19 @@ nsfdb_test_unique_name_key_SOURCES = \
 	nsfdb_test_unused.h
 
 nsfdb_test_unique_name_key_LDADD = \
+	../libnsfdb/libnsfdb.la \
+	@LIBCERROR_LIBADD@
+
+nsfdb_test_unique_name_key_table_SOURCES = \
+	nsfdb_test_libcerror.h \
+	nsfdb_test_libnsfdb.h \
+	nsfdb_test_macros.h \
+	nsfdb_test_memory.c nsfdb_test_memory.h \
+	nsfdb_test_unique_name_key_table.c \
+	nsfdb_test_unused.h
+
+nsfdb_test_unique_name_key_table_LDADD = \
+	@LIBCDATA_LIBADD@ \
 	../libnsfdb/libnsfdb.la \
 	@LIBCERROR_LIBADD@
 

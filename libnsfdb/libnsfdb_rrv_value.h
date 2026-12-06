@@ -65,7 +65,8 @@ struct libnsfdb_rrv_value
 			 */
 			uint16_t slot_index;
 
-			/* TODO */
+			/* TODO
+			 */
 
 			/* Unknown non-summary
 			 */

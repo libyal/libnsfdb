@@ -147,7 +147,7 @@ int main( int argc, char * const argv[] )
 	 1 );
 
 	if( libclocale_initialize(
-             "nsfdbtools",
+	     "nsfdbtools",
 	     &error ) != 1 )
 	{
 		fprintf(
@@ -157,7 +157,7 @@ int main( int argc, char * const argv[] )
 		goto on_error;
 	}
 	if( nsfdbtools_output_initialize(
-             _IONBF,
+	     _IONBF,
 	     &error ) != 1 )
 	{
 		fprintf(
@@ -353,7 +353,7 @@ int main( int argc, char * const argv[] )
 	 stdout,
 	 "Opening file.\n" );
 
-#ifdef TODO_SIGNAL_ABORT
+#if defined( TODO_SIGNAL_ABORT )
 	if( nsfdbtools_signal_attach(
 	     nsfdbexport_signal_handler,
 	     &error ) != 1 )
@@ -391,7 +391,7 @@ int main( int argc, char * const argv[] )
 
 		goto on_error;
 	}
-#ifdef TODO_SIGNAL_ABORT
+#if defined( TODO_SIGNAL_ABORT )
 	if( nsfdbtools_signal_detach(
 	     &error ) != 1 )
 	{

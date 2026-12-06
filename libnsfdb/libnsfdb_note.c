@@ -929,7 +929,8 @@ int libnsfdb_note_read(
 		libcnotify_printf(
 		 "\n" );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( note_signature != 0x0004 )
 	{
 		libcerror_error_set(
@@ -1100,7 +1101,8 @@ int libnsfdb_note_read(
 
 				goto on_error;
 			}
-			/* TODO */
+			/* TODO
+			 */
 		}
 		for( note_item_index = 0;
 		     note_item_index < number_of_note_items;
@@ -1175,7 +1177,7 @@ int libnsfdb_note_read(
 				 "%s: note item: %03" PRIu16 " item name\t\t\t\t: %s\n",
 				 function,
 				 note_item_index,
-				 (char*) unique_name_key->name );
+				 (char *) unique_name_key->name );
 
 				libcnotify_printf(
 				 "%s: note item: %03" PRIu16 " note item class\t\t\t: 0x%02" PRIx8 " (%s : %s)\n",
@@ -1186,8 +1188,8 @@ int libnsfdb_note_read(
 				  unique_name_key->note_item_class ),
 				 libnsfdb_note_item_class_get_description(
 				  unique_name_key->note_item_class ) );
-				libcnotify_printf(
 
+				libcnotify_printf(
 				 "%s: note item: %03" PRIu16 " note item type\t\t\t: 0x%02" PRIx8 "\n",
 				 function,
 				 note_item_index,
@@ -1215,7 +1217,8 @@ int libnsfdb_note_read(
 				 note_item_index,
 				 note_value->unknown1 );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			if( ( note_value->field_flags & LIBNSFDB_NOTE_ITEM_FIELD_FLAG_SUMMARY ) == 0 )
 			{
 #if defined( HAVE_DEBUG_OUTPUT )

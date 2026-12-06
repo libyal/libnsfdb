@@ -96,7 +96,8 @@ int libnsfdb_checksum_calculate_little_endian_xor32(
 	 * and for buffers larger than the alignment
 	 */
 	if( ( ( sizeof( libnsfdb_aligned_t ) % 4 ) == 0 )
-	 && ( size > ( 2 * sizeof( libnsfdb_aligned_t ) ) ) )
+	 && ( size > ( 2 * sizeof( libnsfdb_aligned_t ) ) )
+	 && ( ( (intptr_t) buffer % 4 ) == 0 ) )
 	{
 		/* Align the buffer iterator
 		 */

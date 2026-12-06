@@ -77,5 +77,5 @@ const char *libnsfdb_note_item_type_get_description(
 	 ( libnsfdb_note_item_types[ iterator ] ).description );
 }
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 

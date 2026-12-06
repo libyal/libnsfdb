@@ -140,6 +140,9 @@ stamp-h[1-9]
 /tests/input
 /tests/notify_stream.log
 /tests/nsfdb_test_bucket
+/tests/nsfdb_test_bucket_list
+/tests/nsfdb_test_checksum
+/tests/nsfdb_test_compression
 /tests/nsfdb_test_error
 /tests/nsfdb_test_file
 /tests/nsfdb_test_io_handle
@@ -153,6 +156,7 @@ stamp-h[1-9]
 /tests/nsfdb_test_rrv_value
 /tests/nsfdb_test_support
 /tests/nsfdb_test_unique_name_key
+/tests/nsfdb_test_unique_name_key_table
 /tests/package.m4
 /tests/test_inputs_*.at
 /tests/test_library

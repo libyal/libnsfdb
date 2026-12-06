@@ -84,7 +84,12 @@ int libnsfdb_note_value_initialize(
 		 "%s: unable to clear note value.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *note_value );
+
+		*note_value = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

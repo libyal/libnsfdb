@@ -91,7 +91,12 @@ int libnsfdb_rrv_bucket_initialize(
 		 "%s: unable to clear RRV bucket.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *rrv_bucket );
+
+		*rrv_bucket = NULL;
+
+		return( -1 );
 	}
 	if( libcdata_array_initialize(
 	     &( ( *rrv_bucket )->values ),
@@ -298,7 +303,8 @@ int libnsfdb_rrv_bucket_read(
 		 10,
 		 0 );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( ( (nsfdb_rrv_bucket_header_t *) rrv_bucket_data )->signature != 0x06 )
 	{
 		libcerror_error_set(
@@ -351,7 +357,7 @@ int libnsfdb_rrv_bucket_read(
 		 stored_checksum,
 		 calculated_checksum );
 
-#ifndef TODO
+#if !defined( TODO )
 		if( ( error != NULL )
 		 && ( *error != NULL ) )
 		{
@@ -385,7 +391,7 @@ int libnsfdb_rrv_bucket_read(
 		rrv_entry_data       += 4;
 		rrv_bucket_data_size -= 4;
 
-#ifdef FORMAT_0x15
+#if defined( FORMAT_0x15 )
 		if( format_version <= 0x15 )
 		{
 			if( ( rrv_entry != 0 )
@@ -451,7 +457,8 @@ int libnsfdb_rrv_bucket_read(
 			}
 		}
 		else
-#endif
+#endif /* defined( FORMAT_0x15 ) */
+
 		{
 			byte_stream_copy_to_uint32_little_endian(
 			 rrv_entry_data,

@@ -89,7 +89,12 @@ int info_handle_initialize(
 		 "%s: unable to clear info handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *info_handle );
+
+		*info_handle = NULL;
+
+		return( -1 );
 	}
 	if( libnsfdb_file_initialize(
 	     &( ( *info_handle )->input_file ),
@@ -294,7 +299,7 @@ int info_handle_file_fprint(
      info_handle_t *info_handle,
      libcerror_error_t **error )
 {
-	static char *function = "nsfdbinfo_file_info_fprint";
+	static char *function = "info_handle_file_fprint";
 
 	if( info_handle == NULL )
 	{
@@ -311,7 +316,8 @@ int info_handle_file_fprint(
 	 info_handle->notify_stream,
 	 "Notes Storage Facility information:\n" );
 
-	/* TODO add more information */
+	/* TODO add more information
+	 */
 
 	fprintf(
 	 info_handle->notify_stream,

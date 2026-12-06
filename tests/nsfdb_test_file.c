@@ -960,7 +960,8 @@ int main(
 
 #if defined( LIBNSFDB_HAVE_BFIO )
 
-		/* TODO add test for libnsfdb_file_open_file_io_handle */
+		/* TODO add test for libnsfdb_file_open_file_io_handle
+		 */
 
 #endif /* defined( LIBNSFDB_HAVE_BFIO ) */
 
@@ -985,13 +986,13 @@ int main(
 		 result,
 		 1 );
 
-	        NSFDB_TEST_ASSERT_IS_NOT_NULL(
-	         "file",
-	         file );
+		NSFDB_TEST_ASSERT_IS_NOT_NULL(
+		 "file",
+		 file );
 
-	        NSFDB_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		NSFDB_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		NSFDB_TEST_RUN_WITH_ARGS(
 		 "libnsfdb_file_signal_abort",
@@ -1000,15 +1001,19 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
 
-		/* TODO: add tests for libnsfdb_file_open_read */
+		/* TODO: add tests for libnsfdb_file_open_read
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 
-		/* TODO: add tests for libnsfdb_file_get_number_of_notes */
+		/* TODO: add tests for libnsfdb_file_get_number_of_notes
+		 */
 
-		/* TODO: add tests for libnsfdb_file_get_note */
+		/* TODO: add tests for libnsfdb_file_get_note
+		 */
 
-		/* TODO: add tests for libnsfdb_file_get_note_by_identifier */
+		/* TODO: add tests for libnsfdb_file_get_note_by_identifier
+		 */
 
 		/* Clean up
 		 */

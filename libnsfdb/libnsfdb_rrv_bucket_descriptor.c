@@ -84,7 +84,12 @@ int libnsfdb_rrv_bucket_descriptor_initialize(
 		 "%s: unable to clear RRV bucket descriptor.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *rrv_bucket_descriptor );
+
+		*rrv_bucket_descriptor = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

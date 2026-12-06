@@ -98,7 +98,10 @@ int libnsfdb_file_initialize(
 		 "%s: unable to clear file.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_file );
+
+		return( -1 );
 	}
 	if( libnsfdb_io_handle_initialize(
 	     &( internal_file->io_handle ),
@@ -434,12 +437,12 @@ int libnsfdb_file_open_wide(
 	     1,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to set track offsets read in file IO handle.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to set track offsets read in file IO handle.",
+		 function );
 
 		goto on_error;
 	}
@@ -453,12 +456,12 @@ int libnsfdb_file_open_wide(
 	     filename_length + 1,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to set filename in file IO handle.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to set filename in file IO handle.",
+		 function );
 
 		goto on_error;
 	}
@@ -472,9 +475,8 @@ int libnsfdb_file_open_wide(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_IO,
 		 LIBCERROR_IO_ERROR_OPEN_FAILED,
-		 "%s: unable to open file: %ls.",
-		 function,
-		 filename );
+		 "%s: unable to open file.",
+		 function );
 
 		goto on_error;
 	}
@@ -628,7 +630,7 @@ on_error:
 	{
 		libbfio_handle_close(
 		 file_io_handle,
-		 error );
+		 NULL );
 	}
 	return( -1 );
 }
@@ -688,7 +690,8 @@ int libnsfdb_file_close(
 			}
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( internal_file->file_io_handle_opened_in_library != 0 )
 	{
 		if( libbfio_handle_close(
@@ -1052,8 +1055,9 @@ int libnsfdb_file_open_read(
 
 		goto on_error;
 	}
-#ifdef TODO
-/* TODO read secondary superblock */
+#if defined( TODO )
+	/* TODO read secondary superblock
+	 */
 #if defined( HAVE_VERBOSE_OUTPUT )
 	if( libcnotify_verbose != 0 )
 	{
@@ -1081,7 +1085,8 @@ int libnsfdb_file_open_read(
 
 		goto on_error;
 	}
-#endif
+#endif /* defined( TODO ) */
+
 	/* TODO determine the last modified BDB
 	 * try to read it
 	 * fallback to previously BDB superblocks if necessary?
@@ -1286,7 +1291,7 @@ int libnsfdb_file_get_note_by_identifier(
 {
 	libnsfdb_internal_file_t *internal_file = NULL;
 	libnsfdb_rrv_value_t *rrv_value         = NULL;
-	static char *function                   = "libnsfdb_file_get_note";
+	static char *function                   = "libnsfdb_file_get_note_by_identifier";
 	int result                              = 0;
 
 	if( file == NULL )

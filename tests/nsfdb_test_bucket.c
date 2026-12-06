@@ -420,23 +420,32 @@ int main(
 	 "libnsfdb_bucket_free",
 	 nsfdb_test_bucket_free );
 
-	/* TODO: add tests for libnsfdb_bucket_slot_initialize */
+	/* TODO: add tests for libnsfdb_bucket_slot_initialize
+	 */
 
-	/* TODO: add tests for libnsfdb_bucket_slot_free */
+	/* TODO: add tests for libnsfdb_bucket_slot_free
+	 */
 
-	/* TODO: add tests for libnsfdb_bucket_index_entry_initialize */
+	/* TODO: add tests for libnsfdb_bucket_index_entry_initialize
+	 */
 
-	/* TODO: add tests for libnsfdb_bucket_index_entry_free */
+	/* TODO: add tests for libnsfdb_bucket_index_entry_free
+	 */
 
-	/* TODO: add tests for libnsfdb_bucket_read */
+	/* TODO: add tests for libnsfdb_bucket_read
+	 */
 
-	/* TODO: add tests for libnsfdb_bucket_read_index */
+	/* TODO: add tests for libnsfdb_bucket_read_index
+	 */
 
-	/* TODO: add tests for libnsfdb_bucket_read_slots */
+	/* TODO: add tests for libnsfdb_bucket_read_slots
+	 */
 
-	/* TODO: add tests for libnsfdb_bucket_get_number_of_slots */
+	/* TODO: add tests for libnsfdb_bucket_get_number_of_slots
+	 */
 
-	/* TODO: add tests for libnsfdb_bucket_get_slot */
+	/* TODO: add tests for libnsfdb_bucket_get_slot
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 
