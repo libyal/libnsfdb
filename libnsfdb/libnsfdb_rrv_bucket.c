@@ -227,6 +227,17 @@ int libnsfdb_rrv_bucket_read(
 
 		return( -1 );
 	}
+	if( rrv_bucket_data_size < sizeof( nsfdb_rrv_bucket_header_t ) )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid RRV bucket data size value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )
 	{
@@ -329,6 +340,18 @@ int libnsfdb_rrv_bucket_read(
 	}
 	rrv_entry_data        = rrv_bucket_data + sizeof( nsfdb_rrv_bucket_header_t );
 	rrv_bucket_data_size -= sizeof( nsfdb_rrv_bucket_header_t );
+
+	if( ( rrv_bucket_data_size % 8 ) != 0 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid RRV bucket data size value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
 
 	if( libnsfdb_checksum_calculate_little_endian_xor32(
 	     &calculated_checksum,

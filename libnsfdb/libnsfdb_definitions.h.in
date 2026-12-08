@@ -162,5 +162,11 @@ enum LIBNSFDB_NOTE_ITEM_FIELD_FLAGS
 #define LIBNSFDB_MAXIMUM_CACHE_ENTRIES_RRV_BUCKETS		128
 #define LIBNSFDB_MAXIMUM_CACHE_ENTRIES_BUCKETS			1024
 
+/* The maximum uncompressed size definitions
+ * Used as a sanity check on the uncompressed size values read from files
+ * to prevent excessive memory allocation when processing invalid data.
+ */
+#define LIBNSFDB_MAXIMUM_UNCOMPRESSED_SIZE			67108864
+
 #endif /* !defined( _LIBNSFDB_INTERNAL_DEFINITIONS_H ) */
 

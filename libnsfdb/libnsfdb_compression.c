@@ -90,6 +90,17 @@ int libnsfdb_compression_cx_decompress(
 
 		return( -1 );
 	}
+	if( compressed_data_size < 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+		 "%s: compressed data size value too small.",
+		 function );
+
+		return( -1 );
+	}
 	if( ( compressed_data[ compressed_data_iterator ] & 0x07 ) <= 3 )
 	{
 		libcerror_error_set(

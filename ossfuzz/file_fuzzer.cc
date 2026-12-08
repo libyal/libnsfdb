@@ -47,8 +47,20 @@ int LLVMFuzzerTestOneInput(
      const uint8_t *data,
      size_t size )
 {
+	static const uint8_t note_types[] = {
+		LIBNSFDB_NOTE_TYPE_ALL,
+		LIBNSFDB_NOTE_TYPE_DATA,
+		LIBNSFDB_NOTE_TYPE_NON_DATA
+	};
 	libbfio_handle_t *file_io_handle = NULL;
 	libnsfdb_file_t *file            = NULL;
+	libnsfdb_note_t *note            = NULL;
+	uint8_t note_type                = 0;
+	uint32_t note_identifier          = 0;
+	int note_index                   = 0;
+	int note_type_index              = 0;
+	int number_of_notes              = 0;
+	int number_of_values             = 0;
 
 	if( libbfio_memory_range_initialize(
 	     &file_io_handle,
@@ -78,6 +90,66 @@ int LLVMFuzzerTestOneInput(
 	{
 		goto on_error_libnsfdb;
 	}
+	for( note_type_index = 0;
+	     note_type_index < (int) ( sizeof( note_types ) / sizeof( note_types[ 0 ] ) );
+	     note_type_index++ )
+	{
+		note_type = note_types[ note_type_index ];
+
+		if( libnsfdb_file_get_number_of_notes(
+		     file,
+		     note_type,
+		     &number_of_notes,
+		     NULL ) != 1 )
+		{
+			continue;
+		}
+		for( note_index = 0;
+		     note_index < number_of_notes
+		 && note_index < 8;
+		     note_index++ )
+		{
+			if( libnsfdb_file_get_note(
+			     file,
+			     note_type,
+			     note_index,
+			     &note,
+			     NULL ) != 1 )
+			{
+				continue;
+			}
+			/* TODO: iterate over the note values when the API provides
+			 * access to them.
+			 */
+			if( libnsfdb_note_get_number_of_values(
+			     note,
+			     &number_of_values,
+			     NULL ) != 1 )
+			{
+				;
+			}
+			libnsfdb_note_free(
+			 &note,
+			 NULL );
+		}
+		for( note_identifier = 0;
+		     note_identifier < 4;
+		     note_identifier++ )
+		{
+			if( libnsfdb_file_get_note_by_identifier(
+			     file,
+			     note_type,
+			     note_identifier,
+			     &note,
+			     NULL ) != 1 )
+			{
+				continue;
+			}
+			libnsfdb_note_free(
+			 &note,
+			 NULL );
+		}
+	}
 	libnsfdb_file_close(
 	 file,
 	 NULL );
@@ -96,4 +168,3 @@ on_error_libbfio:
 }
 
 } /* extern "C" */
-

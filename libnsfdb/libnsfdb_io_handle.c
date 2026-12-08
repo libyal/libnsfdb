@@ -2439,6 +2439,7 @@ int libnsfdb_io_handle_read_superblock(
 	uint8_t *superblock_data                               = NULL;
 	uint8_t *uncompressed_data                             = NULL;
 	static char *function                                  = "libnsfdb_io_handle_read_superblock";
+	size64_t file_size                                     = 0;
 	off64_t bucket_descriptor_offset                       = 0;
 	size_t bitmap_descriptors_size                         = 0;
 	ssize_t read_count                                     = 0;
@@ -2828,7 +2829,23 @@ int libnsfdb_io_handle_read_superblock(
 
 		goto on_error;
 	}
-	if( stored_size > superblock_size )
+	if( libbfio_handle_get_size(
+	     file_io_handle,
+	     &file_size,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to retrieve file size.",
+		 function );
+
+		goto on_error;
+	}
+	if( ( stored_size < ( (uint32_t) sizeof( nsfdb_superblock_header_t ) + (uint32_t) sizeof( nsfdb_superblock_footer_t ) + 4 ) )
+	||  ( stored_size > superblock_size )
+	||  ( stored_size > file_size ) )
 	{
 		libcerror_error_set(
 		 error,
@@ -2839,8 +2856,6 @@ int libnsfdb_io_handle_read_superblock(
 
 		goto on_error;
 	}
-	/* TODO check stored size with total
-	 */
 	stored_size -= (uint32_t) sizeof( nsfdb_superblock_header_t )
 	             + (uint32_t) sizeof( nsfdb_superblock_footer_t );
 
@@ -3040,8 +3055,17 @@ int libnsfdb_io_handle_read_superblock(
 
 		goto on_error;
 	}
-	/* TODO sanity check of uncompressed size
-	 */
+	if( uncompressed_size > LIBNSFDB_MAXIMUM_UNCOMPRESSED_SIZE )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: uncompressed superblock size value out of bounds.",
+		 function );
+
+		goto on_error;
+	}
 
 /*
 	uncompressed_size -= sizeof( nsfdb_superblock_header_t )
@@ -3412,6 +3436,28 @@ int libnsfdb_io_handle_read_superblock(
 #endif
 			if( number_of_summary_buckets > 0 )
 			{
+				if( ( (size_t) number_of_summary_buckets * sizeof( nsfdb_summary_bucket_descriptor_t ) ) > uncompressed_size )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+					 "%s: invalid number of summary buckets value out of bounds.",
+					 function );
+
+					goto on_error;
+				}
+				if( ( (size_t) number_of_summary_buckets * sizeof( nsfdb_summary_bucket_descriptor_t ) ) > 7982 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+					 "%s: invalid number of summary buckets value out of bounds.",
+					 function );
+
+					goto on_error;
+				}
 				if( libfdata_list_resize(
 				     summary_bucket_list,
 				     number_of_summary_buckets,
@@ -3673,6 +3719,28 @@ int libnsfdb_io_handle_read_superblock(
 #endif
 			if( number_of_non_summary_buckets > 0 )
 			{
+				if( ( (size_t) number_of_non_summary_buckets * sizeof( nsfdb_non_summary_bucket_descriptor_t ) ) > uncompressed_size )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+					 "%s: invalid number of non-summary buckets value out of bounds.",
+					 function );
+
+					goto on_error;
+				}
+				if( ( (size_t) number_of_non_summary_buckets * sizeof( nsfdb_non_summary_bucket_descriptor_t ) ) > 8128 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+					 "%s: invalid number of non-summary buckets value out of bounds.",
+					 function );
+
+					goto on_error;
+				}
 				if( libfdata_list_resize(
 				     non_summary_bucket_list,
 				     number_of_non_summary_buckets,
@@ -3933,6 +4001,12 @@ on_error:
 		 NULL );
 	}
 #endif
+	if( rrv_bucket != NULL )
+	{
+		libnsfdb_rrv_bucket_free(
+		 &rrv_bucket,
+		 NULL );
+	}
 	if( uncompressed_data != NULL )
 	{
 		memory_free(
@@ -3964,6 +4038,7 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 	uint8_t *compressed_data                                = NULL;
 	uint8_t *uncompressed_data                              = NULL;
 	static char *function                                   = "libnsfdb_io_handle_read_bucket_descriptor_block";
+	size64_t file_size                                      = 0;
 	ssize_t read_count                                      = 0;
 	uint32_t number_of_rrv_bucket_descriptors               = 0;
 	uint32_t number_of_unique_name_keys                     = 0;
@@ -4298,7 +4373,23 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 
 		goto on_error;
 	}
-	if( stored_size > bucket_descriptor_block_size )
+	if( libbfio_handle_get_size(
+	     file_io_handle,
+	     &file_size,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to retrieve file size.",
+		 function );
+
+		goto on_error;
+	}
+	if( ( stored_size < ( (uint32_t) sizeof( nsfdb_bucket_descriptor_block_header_t ) + (uint32_t) sizeof( nsfdb_bucket_descriptor_block_footer_t ) + 4 ) )
+	||  ( stored_size > bucket_descriptor_block_size )
+	||  ( stored_size > file_size ) )
 	{
 		libcerror_error_set(
 		 error,
@@ -4309,8 +4400,6 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 
 		goto on_error;
 	}
-	/* TODO check stored size with total
-	 */
 	stored_size -= (uint32_t) sizeof( nsfdb_bucket_descriptor_block_header_t )
 	             + (uint32_t) sizeof( nsfdb_bucket_descriptor_block_footer_t );
 
@@ -4510,8 +4599,17 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 
 		goto on_error;
 	}
-	/* TODO sanity check of uncompressed size
-	 */
+	if( uncompressed_size > LIBNSFDB_MAXIMUM_UNCOMPRESSED_SIZE )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: uncompressed bucket descriptor block size value out of bounds.",
+		 function );
+
+		goto on_error;
+	}
 
 /*
 	uncompressed_size -= sizeof( nsfdb_bucket_descriptor_block_header_t )
@@ -4576,8 +4674,17 @@ int libnsfdb_io_handle_read_bucket_descriptor_block(
 
 	if( number_of_rrv_bucket_descriptors > 0 )
 	{
-		/* TODO check if size is in range
-		 */
+		if( ( (size_t) number_of_rrv_bucket_descriptors * 8 ) > uncompressed_size )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+			 "%s: invalid number of RRV bucket descriptors value out of bounds.",
+			 function );
+
+			goto on_error;
+		}
 #if defined( HAVE_DEBUG_OUTPUT )
 		if( libcnotify_verbose != 0 )
 		{

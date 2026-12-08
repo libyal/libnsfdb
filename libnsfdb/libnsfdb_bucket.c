@@ -886,6 +886,17 @@ int libnsfdb_bucket_read_index(
 
 		return( -1 );
 	}
+	if( ( (size_t) number_of_bucket_slots * 4 ) > bucket_data_size )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid number of bucket slots value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )
 	{
@@ -1151,8 +1162,17 @@ int libnsfdb_bucket_read_slots(
 			 bucket_index_entry->size );
 		}
 #endif
-		/* TODO check sanity of slot offset and size
-		 */
+		if( ( (size_t) bucket_index_entry->offset + (size_t) bucket_index_entry->size ) > bucket_data_size )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+			 "%s: invalid bucket slot value out of bounds.",
+			 function );
+
+			goto on_error;
+		}
 
 		bucket_slot->data = &( bucket_data[ bucket_index_entry->offset ] );
 		bucket_slot->size = bucket_index_entry->size;
