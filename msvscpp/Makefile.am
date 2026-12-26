@@ -15,6 +15,9 @@ MSVSCPP_FILES = \
 	libnsfdb/libnsfdb.vcproj \
 	libuna/libuna.vcproj \
 	nsfdb_test_bucket/nsfdb_test_bucket.vcproj \
+	nsfdb_test_bucket_list/nsfdb_test_bucket_list.vcproj \
+	nsfdb_test_checksum/nsfdb_test_checksum.vcproj \
+	nsfdb_test_compression/nsfdb_test_compression.vcproj \
 	nsfdb_test_error/nsfdb_test_error.vcproj \
 	nsfdb_test_file/nsfdb_test_file.vcproj \
 	nsfdb_test_io_handle/nsfdb_test_io_handle.vcproj \
@@ -28,6 +31,7 @@ MSVSCPP_FILES = \
 	nsfdb_test_rrv_value/nsfdb_test_rrv_value.vcproj \
 	nsfdb_test_support/nsfdb_test_support.vcproj \
 	nsfdb_test_unique_name_key/nsfdb_test_unique_name_key.vcproj \
+	nsfdb_test_unique_name_key_table/nsfdb_test_unique_name_key_table.vcproj \
 	nsfdbexport/nsfdbexport.vcproj \
 	nsfdbinfo/nsfdbinfo.vcproj \
 	libnsfdb.sln

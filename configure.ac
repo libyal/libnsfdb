@@ -2,7 +2,7 @@ AC_PREREQ([2.71])
 
 AC_INIT(
   [libnsfdb],
-  [20261205],
+  [20261226],
   [https://github.com/libyal/libnsfdb/issues])
 
 AC_CONFIG_SRCDIR(
