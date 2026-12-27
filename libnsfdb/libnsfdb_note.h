@@ -112,15 +112,6 @@ int libnsfdb_note_read(
      libnsfdb_internal_note_t *internal_note,
      libcerror_error_t **error );
 
-/* Retrieves the number of values
- * Returns 1 if successful or -1 on error
- */
-LIBNSFDB_EXTERN \
-int libnsfdb_note_get_number_of_values(
-     libnsfdb_note_t *note,
-     int *number_of_values,
-     libcerror_error_t **error );
-
 #if defined( __cplusplus )
 }
 #endif

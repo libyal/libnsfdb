@@ -277,42 +277,42 @@ int export_handle_set_target_path(
 	target_path_length = system_string_length(
 	                      target_path );
 
-#if defined( WINAPI )
-#if defined( HAVE_WIDE_SYSTEM_CHARACTER )
-	result = libcpath_path_get_full_path_wide(
-	          target_path,
-	          target_path_length,
-	          &full_target_path,
-	          &full_target_path_size,
-	          error );
-#else
-	result = libcpath_path_get_full_path(
-	          target_path,
-	          target_path_length,
-	          &full_target_path,
-	          &full_target_path_size,
-	          error );
-#endif
-	if( result == -1 )
-	{
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-		 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
-		 "%s: unable to create extended-length target path.",
-		 function );
-
-		goto on_error;
-	}
-	else if( result != 0 )
-	{
-		target_path        = full_target_path;
-		target_path_length = full_target_path_size - 1;
-	}
-#endif /* defined( WINAPI ) */
-
 	if( target_path_length > 0 )
 	{
+#if defined( WINAPI )
+#if defined( HAVE_WIDE_SYSTEM_CHARACTER )
+		result = libcpath_path_get_full_path_wide(
+		          target_path,
+		          target_path_length,
+		          &full_target_path,
+		          &full_target_path_size,
+		          error );
+#else
+		result = libcpath_path_get_full_path(
+		          target_path,
+		          target_path_length,
+		          &full_target_path,
+		          &full_target_path_size,
+		          error );
+#endif
+		if( result == -1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
+			 "%s: unable to create extended-length target path.",
+			 function );
+
+			goto on_error;
+		}
+		else if( result != 0 )
+		{
+			target_path        = full_target_path;
+			target_path_length = full_target_path_size - 1;
+		}
+#endif /* defined( WINAPI ) */
+
 		export_handle->target_path = system_string_allocate(
 		                              target_path_length + 1 );
 
@@ -344,11 +344,15 @@ int export_handle_set_target_path(
 		( export_handle->target_path )[ target_path_length ] = 0;
 
 		export_handle->target_path_size = target_path_length + 1;
-	}
+
 #if defined( WINAPI )
-	memory_free(
-	 full_target_path );
+		if( full_target_path != NULL )
+		{
+			memory_free(
+			 full_target_path );
+		}
 #endif
+	}
 	return( 1 );
 
 on_error:

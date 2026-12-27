@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -270,6 +271,208 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libnsfdb_note_value_set_data function
+ * Returns 1 if successful or 0 if not
+ */
+int nsfdb_test_note_value_set_data(
+      void )
+{
+	uint8_t data[ 4 ];
+
+	libnsfdb_note_value_t *note_value = NULL;
+	libcerror_error_t *error          = NULL;
+	int result                        = 0;
+
+#if defined( HAVE_NSFDB_TEST_MEMORY )
+	int number_of_malloc_fail_tests   = 1;
+	int test_number                   = 0;
+#endif
+
+	/* Initialize test
+	 */
+	result = libnsfdb_note_value_initialize(
+	          &note_value,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NSFDB_TEST_ASSERT_IS_NOT_NULL(
+	 "note_value",
+	 note_value );
+
+	NSFDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libnsfdb_note_value_set_data(
+	          NULL,
+	          data,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NSFDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test setting the data when a data size of 0 is used
+	 */
+	( note_value )->data_size = 0;
+
+	result = libnsfdb_note_value_set_data(
+	          note_value,
+	          data,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test setting the data when the data is not yet set
+	 */
+	data[ 0 ] = 0x01;
+	data[ 1 ] = 0x02;
+	data[ 2 ] = 0x03;
+	data[ 3 ] = 0x04;
+
+	( note_value )->data_size = 4;
+
+	result = libnsfdb_note_value_set_data(
+	          note_value,
+	          data,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NSFDB_TEST_ASSERT_IS_NOT_NULL(
+	 "note_value->data",
+	 ( note_value )->data );
+
+	result = memory_compare(
+	          ( note_value )->data,
+	          data,
+	          4 );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test setting the data when the data is already set
+	 */
+	result = libnsfdb_note_value_set_data(
+	          note_value,
+	          data,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NSFDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_NSFDB_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		/* Test libnsfdb_note_value_set_data with malloc failing
+		 */
+		if( ( note_value )->data != NULL )
+		{
+			memory_free(
+			 ( note_value )->data );
+
+			( note_value )->data = NULL;
+		}
+		( note_value )->data_size = 4;
+
+		nsfdb_test_malloc_attempts_before_fail = test_number;
+
+		result = libnsfdb_note_value_set_data(
+		          note_value,
+		          data,
+		          &error );
+
+		if( nsfdb_test_malloc_attempts_before_fail != -1 )
+		{
+			nsfdb_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			NSFDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			NSFDB_TEST_ASSERT_IS_NULL(
+			 "note_value->data",
+			 ( note_value )->data );
+
+			NSFDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_NSFDB_TEST_MEMORY ) */
+
+	/* Clean up
+	 */
+	result = libnsfdb_note_value_free(
+	          &note_value,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	NSFDB_TEST_ASSERT_IS_NULL(
+	 "note_value",
+	 note_value );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( note_value != NULL )
+	{
+		libnsfdb_note_value_free(
+		 &note_value,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 
 /* The main program
@@ -297,14 +500,17 @@ int main(
 	 "libnsfdb_note_value_free",
 	 nsfdb_test_note_value_free );
 
-	/* TODO: add tests for libnsfdb_note_value_set_data
-	 */
+	NSFDB_TEST_RUN(
+	 "libnsfdb_note_value_set_data",
+	 nsfdb_test_note_value_set_data );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 
 	return( EXIT_SUCCESS );
 
+#if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
 on_error:
 	return( EXIT_FAILURE );
+#endif
 }
 

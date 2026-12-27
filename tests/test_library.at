@@ -33,9 +33,32 @@ SETUP_HELPER_FUNCTIONS
 
 RUN_TEST_BINARIES(
   [SKIP_LIBRARY_TESTS],
-  [bucket bucket_list checksum compression error io_handle note note_item_class note_item_type note_value notify rrv_bucket rrv_bucket_descriptor rrv_value unique_name_key unique_name_key_table])
+  [bucket bucket_list checksum compression error export_handle info_handle io_handle log_handle note note_item_class note_item_type note_value notify rrv_bucket rrv_bucket_descriptor rrv_value tools_getopt tools_output tools_signal unique_name_key unique_name_key_table])
 
 RUN_TEST_BINARIES_WITH_INPUT(
   [SKIP_LIBRARY_TESTS],
   [file support],
   test_inputs_libnsfdb)
+
+dnl Runs the file, support, info_handle, export_handle and corrupted_input
+dnl test binaries against the test data files.
+m4_foreach_w(
+  [test_data_file],
+  [file.1 file.2 file.3],
+  [m4_foreach_w(
+    [test_binary],
+    [nsfdb_test_file nsfdb_test_support nsfdb_test_info_handle nsfdb_test_export_handle nsfdb_test_corrupted_input],
+    [AT_SETUP(test_binary with data input: 'test_data_file')
+
+    AT_SKIP_IF(
+      [test -n "${SKIP_LIBRARY_TESTS}"])
+
+    TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/data/test_data_file"`
+
+    AT_CHECK(
+      [ath_fn_run_test_binary test_binary "${TEST_FILE}"],
+      [0],
+      [ignore],
+      [ignore])
+
+    AT_CLEANUP])])

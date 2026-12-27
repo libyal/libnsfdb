@@ -911,8 +911,22 @@ int libnsfdb_bucket_read_index(
 		 0 );
 	}
 #endif
-	/* Resize the bucket index array
+	/* Empty and resize the bucket index array
 	 */
+	if( libcdata_array_empty(
+	     bucket_index_array,
+	     (int (*)(intptr_t **, libcerror_error_t **)) &libnsfdb_bucket_index_entry_free,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+		 "%s: unable to empty bucket index array.",
+		 function );
+
+		goto on_error;
+	}
 	if( libcdata_array_resize(
 	     bucket_index_array,
 	     number_of_bucket_slots,
@@ -1090,8 +1104,22 @@ int libnsfdb_bucket_read_slots(
 
 		goto on_error;
 	}
-	/* Resize the bucket slots array
+	/* Empty and resize the bucket slots array
 	 */
+	if( libcdata_array_empty(
+	     bucket_slots_array,
+	     (int (*)(intptr_t **, libcerror_error_t **)) &libnsfdb_bucket_slot_free,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+		 "%s: unable to empty bucket slots array.",
+		 function );
+
+		goto on_error;
+	}
 	if( libcdata_array_resize(
 	     bucket_slots_array,
 	     number_of_entries,
@@ -1285,7 +1313,7 @@ int libnsfdb_bucket_get_number_of_slots(
 
 		return( -1 );
 	}
-	if( number_of_entries > (int) UINT32_MAX )
+	if( (int64_t) number_of_entries > (int64_t) UINT32_MAX )
 	{
 		libcerror_error_set(
 		 error,

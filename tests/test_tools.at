@@ -250,3 +250,159 @@ RUN_TEST_NSFDBTOOL_AND_COMPARE_FILES(
   [nsfdbexport],
   [],
   test_inputs_nsfdbexport)
+
+dnl Runs the nsfdbinfo binary against the test data files.
+m4_foreach_w(
+  [test_data_file],
+  [file.1 file.2 file.3],
+  [AT_SETUP([nsfdbinfo with data input: 'test_data_file'])
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+  TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/data/test_data_file"`
+
+  AT_CHECK(
+    [ath_fn_run_nsfdbtools_binary nsfdbinfo "${TEST_FILE}" > /dev/null 2> /dev/null],
+    [0],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+dnl Runs the nsfdbexport binary against the test data files.
+m4_foreach_w(
+  [test_data_file],
+  [file.1 file.2 file.3],
+  [AT_SETUP([nsfdbexport with data input: 'test_data_file'])
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+  TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/data/test_data_file"`
+
+  dnl The export output directory is created in the test working directory.
+  AT_CHECK(
+    [rm -rf "test_data_file.export"; ath_fn_run_nsfdbtools_binary nsfdbexport "${TEST_FILE}" > /dev/null 2> /dev/null; status=$?; rm -rf "test_data_file.export"; exit ${status}],
+    [0],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+dnl Tests the error paths of the tools main functions.
+m4_foreach_w(
+  [tool_name],
+  [nsfdbinfo nsfdbexport],
+  [AT_SETUP([tool_name with invalid option])
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+  AT_CHECK(
+    [ath_fn_run_nsfdbtools_binary tool_name -x > /dev/null 2> /dev/null],
+    [1],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+m4_foreach_w(
+  [tool_name],
+  [nsfdbinfo nsfdbexport],
+  [AT_SETUP([tool_name without source])
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+  AT_CHECK(
+    [ath_fn_run_nsfdbtools_binary tool_name > /dev/null 2> /dev/null],
+    [1],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+m4_foreach_w(
+  [tool_name],
+  [nsfdbinfo nsfdbexport],
+  [AT_SETUP([tool_name with missing source])
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+  TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/data/tool_name_missing_source.nsf"`
+
+  AT_CHECK(
+    [ath_fn_run_nsfdbtools_binary tool_name "${TEST_FILE}" > /dev/null 2> /dev/null],
+    [1],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+dnl Tests the tools help, version and verbose options.
+m4_foreach_w(
+  [tool_name],
+  [nsfdbinfo nsfdbexport],
+  [AT_SETUP([tool_name with help option])
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+  AT_CHECK(
+    [ath_fn_run_nsfdbtools_binary tool_name -h > /dev/null 2> /dev/null],
+    [0],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+m4_foreach_w(
+  [tool_name],
+  [nsfdbinfo nsfdbexport],
+  [AT_SETUP([tool_name with version option])
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+  AT_CHECK(
+    [ath_fn_run_nsfdbtools_binary tool_name -V > /dev/null 2> /dev/null],
+    [0],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+m4_foreach_w(
+  [tool_name],
+  [nsfdbinfo nsfdbexport],
+  [AT_SETUP([tool_name with verbose option and no source])
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+  AT_CHECK(
+    [ath_fn_run_nsfdbtools_binary tool_name -v > /dev/null 2> /dev/null],
+    [1],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+dnl Tests the nsfdbexport log and target path options.
+AT_SETUP([nsfdbexport with log and target options])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/data/file.1"`
+
+dnl The export output directory and log file are created in the test working directory.
+AT_CHECK(
+  [rm -rf "tmp_nsfdb_test_tools_target.export" "tmp_nsfdb_test_tools.log"; ath_fn_run_nsfdbtools_binary nsfdbexport -l "tmp_nsfdb_test_tools.log" -t "tmp_nsfdb_test_tools_target" "${TEST_FILE}" > /dev/null 2> /dev/null; status=$?; rm -rf "tmp_nsfdb_test_tools_target.export" "tmp_nsfdb_test_tools.log"; exit ${status}],
+  [0],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP

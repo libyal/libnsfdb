@@ -206,8 +206,12 @@ int nsfdb_test_check_file_signature(
      const system_character_t *source )
 {
 	char narrow_source[ 256 ];
+	uint8_t garbage[ 16 ];
 
+	FILE *stream             = NULL;
 	libcerror_error_t *error = NULL;
+	size_t index             = 0;
+	size_t write_count       = 0;
 	int result               = 0;
 
 	if( source != NULL )
@@ -278,6 +282,70 @@ int nsfdb_test_check_file_signature(
 	libcerror_error_free(
 	 &error );
 
+	/* Test a missing file
+	 */
+	result = libnsfdb_check_file_signature(
+	          "tmp_nsfdb_test_support_missing_signature.nsf",
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NSFDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test a file without a valid file signature
+	 */
+	for( index = 0;
+	     index < sizeof( garbage );
+	     index++ )
+	{
+		garbage[ index ] = 0x55;
+	}
+	stream = file_stream_open(
+	          "tmp_nsfdb_test_support_garbage_signature.nsf",
+	          FILE_STREAM_OPEN_WRITE );
+
+	NSFDB_TEST_ASSERT_IS_NOT_NULL(
+	 "stream",
+	 stream );
+
+	write_count = file_stream_write(
+	               stream,
+	               garbage,
+	               sizeof( garbage ) );
+
+	NSFDB_TEST_ASSERT_EQUAL_SIZE(
+	 "write_count",
+	 write_count,
+	 sizeof( garbage ) );
+
+	file_stream_close(
+	 stream );
+
+	stream = NULL;
+
+	result = libnsfdb_check_file_signature(
+	          "tmp_nsfdb_test_support_garbage_signature.nsf",
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	NSFDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	remove(
+	 "tmp_nsfdb_test_support_garbage_signature.nsf" );
 	if( source != NULL )
 	{
 #if defined( HAVE_NSFDB_TEST_MEMORY )
@@ -318,6 +386,14 @@ on_error:
 		libcerror_error_free(
 		 &error );
 	}
+	if( stream != NULL )
+	{
+		file_stream_close(
+		 stream );
+	}
+	remove(
+	 "tmp_nsfdb_test_support_garbage_signature.nsf" );
+
 	return( 0 );
 }
 
@@ -695,6 +771,64 @@ int nsfdb_test_check_file_signature_file_io_handle(
 	NSFDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	/* Test a file io handle for a missing file
+	 */
+	result = libbfio_file_initialize(
+	          &file_io_handle,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	source_length = system_string_length(
+	                 _SYSTEM_STRING( "tmp_nsfdb_test_support_missing_signature.nsf" ) );
+
+#if defined( HAVE_WIDE_SYSTEM_CHARACTER )
+	result = libbfio_file_set_name_wide(
+	          file_io_handle,
+	          _SYSTEM_STRING( "tmp_nsfdb_test_support_missing_signature.nsf" ),
+	          source_length,
+	          &error );
+#else
+	result = libbfio_file_set_name(
+	          file_io_handle,
+	          _SYSTEM_STRING( "tmp_nsfdb_test_support_missing_signature.nsf" ),
+	          source_length,
+	          &error );
+#endif
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libnsfdb_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NSFDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
 
 	return( 1 );
 

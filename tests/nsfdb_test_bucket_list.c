@@ -423,6 +423,8 @@ int main(
 
 	return( EXIT_SUCCESS );
 
+#if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
 on_error:
 	return( EXIT_FAILURE );
+#endif
 }

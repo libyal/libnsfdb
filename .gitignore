@@ -143,9 +143,13 @@ stamp-h[1-9]
 /tests/nsfdb_test_bucket_list
 /tests/nsfdb_test_checksum
 /tests/nsfdb_test_compression
+/tests/nsfdb_test_corrupted_input
 /tests/nsfdb_test_error
+/tests/nsfdb_test_export_handle
 /tests/nsfdb_test_file
+/tests/nsfdb_test_info_handle
 /tests/nsfdb_test_io_handle
+/tests/nsfdb_test_log_handle
 /tests/nsfdb_test_note
 /tests/nsfdb_test_note_item_class
 /tests/nsfdb_test_note_item_type
@@ -155,6 +159,9 @@ stamp-h[1-9]
 /tests/nsfdb_test_rrv_bucket_descriptor
 /tests/nsfdb_test_rrv_value
 /tests/nsfdb_test_support
+/tests/nsfdb_test_tools_getopt
+/tests/nsfdb_test_tools_output
+/tests/nsfdb_test_tools_signal
 /tests/nsfdb_test_unique_name_key
 /tests/nsfdb_test_unique_name_key_table
 /tests/package.m4

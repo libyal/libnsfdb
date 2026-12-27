@@ -231,6 +231,25 @@ int nsfdb_test_checksum_calculate_little_endian_xor32(
 	libcerror_error_free(
 	 &error );
 
+	result = libnsfdb_checksum_calculate_little_endian_xor32(
+	          &checksum_value,
+	          buffer,
+	          (size_t) SSIZE_MAX + 1,
+	          0,
+	          &error );
+
+	NSFDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	NSFDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	return( 1 );
 
 on_error:
@@ -269,6 +288,8 @@ int main(
 
 	return( EXIT_SUCCESS );
 
+#if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
 on_error:
 	return( EXIT_FAILURE );
+#endif
 }

@@ -255,6 +255,112 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libnsfdb_compression_cx_decompress function using patterns of
+ * compressed data byte variations to exercise the bit level parsing paths
+ * Returns 1 if successful or 0 if not
+ */
+int nsfdb_test_compression_cx_decompress_patterns(
+      void )
+{
+	uint8_t compressed_data[ 64 ];
+	uint8_t uncompressed_data[ 64 ];
+	size_t compressed_data_sizes[ 5 ] = { 1, 2, 4, 16, 64 };
+
+	libcerror_error_t *error          = NULL;
+	void *memset_result               = NULL;
+	size_t compressed_data_index      = 0;
+	size_t compressed_data_size       = 0;
+	size_t first_byte                 = 0;
+	size_t number_of_data_sizes       = 0;
+	size_t second_byte                = 0;
+	size_t uncompressed_data_size     = 0;
+	int result                        = 0;
+
+	memset_result = memory_set(
+	                 compressed_data,
+	                 0,
+	                 sizeof( compressed_data ) );
+
+	NSFDB_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
+
+	uncompressed_data_size = sizeof( uncompressed_data );
+
+	number_of_data_sizes = sizeof( compressed_data_sizes ) / sizeof( compressed_data_sizes[ 0 ] );
+
+	for( first_byte = 0;
+	     first_byte < 256;
+	     first_byte++ )
+	{
+		compressed_data[ 0 ] = (uint8_t) first_byte;
+
+		for( second_byte = 0;
+		     second_byte < 256;
+		     second_byte++ )
+		{
+			compressed_data[ 1 ] = (uint8_t) second_byte;
+
+			for( compressed_data_index = 0;
+			     compressed_data_index < number_of_data_sizes;
+			     compressed_data_index++ )
+			{
+				compressed_data_size = compressed_data_sizes[ compressed_data_index ];
+
+				memset_result = memory_set(
+				                 uncompressed_data,
+				                 0,
+				                 uncompressed_data_size );
+
+				NSFDB_TEST_ASSERT_IS_NOT_NULL(
+				 "memset_result",
+				 memset_result );
+
+				error = NULL;
+
+				result = libnsfdb_compression_cx_decompress(
+				          uncompressed_data,
+				          uncompressed_data_size,
+				          compressed_data,
+				          compressed_data_size,
+				          &error );
+
+				if( result == 1 )
+				{
+					NSFDB_TEST_ASSERT_IS_NULL(
+					 "error",
+					 error );
+				}
+				else if( result == -1 )
+				{
+					NSFDB_TEST_ASSERT_IS_NOT_NULL(
+					 "error",
+					 error );
+
+					libcerror_error_free(
+					 &error );
+				}
+				else
+				{
+					NSFDB_TEST_ASSERT_EQUAL_INT(
+					 "result",
+					 result,
+					 1 );
+				}
+			}
+		}
+	}
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 
 /* The main program
@@ -278,10 +384,16 @@ int main(
 	 "libnsfdb_compression_cx_decompress",
 	 nsfdb_test_compression_cx_decompress );
 
+	NSFDB_TEST_RUN(
+	 "libnsfdb_compression_cx_decompress_patterns",
+	 nsfdb_test_compression_cx_decompress_patterns );
+
 #endif /* defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT ) */
 
 	return( EXIT_SUCCESS );
 
+#if defined( __GNUC__ ) && !defined( LIBNSFDB_DLL_IMPORT )
 on_error:
 	return( EXIT_FAILURE );
+#endif
 }
